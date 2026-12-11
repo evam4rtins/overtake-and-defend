@@ -1,0 +1,5 @@
+# S4: identical cars, the ego starts faster than its racing line (slipstream exit of the previous corner).
+base: s0_identical.yaml
+cars:
+  ego:
+    start: {behind: opponent, tau0: 0.3, dv0: 5.0}

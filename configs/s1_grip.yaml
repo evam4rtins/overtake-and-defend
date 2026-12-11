@@ -1,0 +1,6 @@
+# S1: the ego has more lateral grip. Everything else as in S0
+base: s0_identical.yaml
+cars:
+  ego:
+    ratios: {a_y_max: 1.15}
+    start: {behind: opponent, tau0: 0.1}

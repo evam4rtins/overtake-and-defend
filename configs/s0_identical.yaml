@@ -1,0 +1,23 @@
+# S0: identical cars, small gap. The ego has the sigmoid planner but no advantage
+
+# expected result: it decides not to overtake, follow with the ACC, no collision.
+
+track: {l_in: 250, radius: 40, angle_deg: 90, l_out: 150, width: 12}
+v0: 50 # entry speed
+model: point_mass # point_mass | bicycle
+sim: {dt: 0.05, t_max: 40}
+
+cars:
+  opponent:                # listed first: placed at start.s
+    start: {s: 80}
+    agent: {type: racing_line, t_hw: 0.6, d_offset: 5.0}
+  ego:
+    ratios: {}             # e.g. {a_x_max: 1.15} for better brakes
+    start: {behind: opponent, gap: 5.0, dv0: 0.0}   # or tau0: 0.1 (seconds)
+    agent:
+      type: planner
+      planner: sigmoid     # follow | sigmoid
+      predictor: exact     # exact | coordinated_turn | constant_velocity
+      replan_period: 0.2
+      t_hw: 0.3
+      d_offset: 2.0

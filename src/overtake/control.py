@@ -93,10 +93,11 @@ class PurePursuit:
         k = min(int(np.searchsorted(s_ref, s_ref[i] + self.preview_time * state.v)), len(s_ref) - 2)
         v_ref = float(ref.v[k])
         a_ff = (ref.v[k + 1]**2 - ref.v[k]**2) / (2 * max(s_ref[k + 1] - s_ref[k], 1e-6))
-        if v_cap is not None and v_ref > v_cap:    # ACC is the limit: track its speed, no feedforward
-            v_ref = v_cap
-            a_ff = 0.0
-        a = a_ff + self.k_v * (v_ref - state.v)
+        a = a_ff + self.k_v * (v_ref - state.v)          # what the plan asks
+        if v_cap is not None:
+            # min(v_plan, v_ACC) at the acceleration level: keep the command that
+            # brakes the most, so the ACC never cancels the braking the plan needs for the corner.
+            a = min(a, self.k_v * (v_cap - state.v))
         return curvature_to_action(kappa, a, state.v, params, action_names)
     
 # ------------------------------ ACC ------------------------------ 

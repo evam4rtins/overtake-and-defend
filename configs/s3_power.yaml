@@ -1,0 +1,7 @@
+# S3: the ego has a stronger engine and a higher top speed
+base: s0_identical.yaml
+track: {l_out: 300}
+cars:
+  ego:
+    ratios: {a_engine: 1.10, v_max: 1.05}
+    start: {behind: opponent, tau0: 0.1}

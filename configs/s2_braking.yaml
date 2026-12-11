@@ -1,0 +1,6 @@
+# S2: the ego brakes harder (late-braking inside dive). Everything else as in S0.
+base: s0_identical.yaml
+cars:
+  ego:
+    ratios: {a_x_max: 1.15}
+    start: {behind: opponent, tau0: 0.1}

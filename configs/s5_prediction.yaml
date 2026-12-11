@@ -1,0 +1,5 @@
+# S5: S2 with an imperfect prediction of the opponent (constant velocity instead of its exact plan).
+base: s2_braking.yaml
+cars:
+  ego:
+    agent: {predictor: constant_velocity}
